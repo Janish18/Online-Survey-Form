@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Online Survey</title>
+  <style>
+    /* ===== General Page Style ===== */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: url("https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1600&q=80") 
+                  no-repeat center center fixed;
+      background-size: cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 80px;
+      color: #fff;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: -1;
+    }
+
+    /* ===== Navigation Bar ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    nav h1 {
+      color: #fff;
+      font-size: 22px;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li {
+      margin-left: 30px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #ffd369;
+    }
+
+    /* ===== Container ===== */
+    .container {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(15px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      width: 900px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    /* ===== User Response Blocks ===== */
+    .user-block {
+      margin-bottom: 25px;
+      padding: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 15px;
+    }
+    .user-info {
+      margin-bottom: 12px;
+      font-size: 16px;
+    }
+    .answer {
+      margin-bottom: 10px;
+      padding: 10px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+    }
+    .answer strong {
+      color: #ffd369;
+    }
+
+    /* ===== Status and Actions ===== */
+    .status {
+      margin-top: 12px;
+      font-weight: bold;
+    }
+    .accepted { color: #06d6a0; }
+    .rejected { color: #ef476f; }
+    .actions button {
+      margin-right: 12px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    .accept-btn { background: #06d6a0; color: #fff; }
+    .reject-btn { background: #ef476f; color: #fff; }
+    .accept-btn:hover { background: #05c190; }
+    .reject-btn:hover { background: #d93b61; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h1>Admin Panel</h1>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="chart.html">Charts</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Admin Container -->
+  <div class="container">
+    <h2>Manage Survey Responses</h2>
+    <div id="adminResults"></div>
+  </div>
+
+  <script>
+    const adminResultsDiv = document.getElementById("adminResults");
+    let surveyData = JSON.parse(localStorage.getItem("allSurveyResponses")) || [];
+
+    const questions = [
+      "1. How often do you watch YouTube?",
+      "2. What device do you mainly use?",
+      "3. How long do you watch YouTube daily?",
+      "4. What type of content do you prefer?",
+      "5. Do you subscribe to YouTube Premium?",
+      "6. Do you skip ads?",
+      "7. Which feature do you use most?",
+      "8. Do you create/upload content?",
+      "9. How often do you comment?",
+      "10. Do you follow specific YouTubers?",
+      "11. Which platform do you use more?",
+      "12. Do you watch YouTube Shorts?",
+      "13. Do you watch in HD?",
+      "14. Do you watch live streams?",
+      "15. Do you prefer long videos or short ones?",
+      "16. Do you watch on smart TV?",
+      "17. Do you use YouTube for learning?",
+      "18. Do you trust information from YouTube?",
+      "19. Would you recommend YouTube to others?",
+      "20. ⭐ Overall rating"
+    ];
+
+    function renderResponses() {
+      if (surveyData.length === 0) {
+        adminResultsDiv.innerHTML = "<p>No survey responses yet.</p>";
+      } else {
+        adminResultsDiv.innerHTML = surveyData.map((entry, index) => {
+          const status = entry.status 
+            ? `<div class="status ${entry.status === 'accepted' ? 'accepted' : 'rejected'}">
+                 Status: ${entry.status.toUpperCase()}
+               </div>`
+            : `<div class="actions">
+                 <button class="accept-btn" onclick="updateStatus(${index}, 'accepted')">✅ Accept</button>
+                 <button class="reject-btn" onclick="updateStatus(${index}, 'rejected')">❌ Reject</button>
+               </div>`;
+          
+          return `
+            <div class="user-block">
+              <div class="user-info"><strong>👤 Name:</strong> ${entry.username}</div>
+              <div class="user-info"><strong>📧 Email:</strong> ${entry.email}</div>
+              ${entry.answers.map((ans, i) =>
+                `<div class="answer"><strong>${questions[i]}</strong><br> ${ans}</div>`
+              ).join("")}
+              ${status}
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function updateStatus(index, newStatus) {
+      surveyData[index].status = newStatus;
+      localStorage.setItem("allSurveyResponses", JSON.stringify(surveyData));
+      renderResponses();
+    }
+
+    renderResponses();
+  </script>
+</body>
+</html>

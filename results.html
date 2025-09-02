@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Survey Results</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: url('./resultnew.jpg') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 80px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    nav h1 { color: #fff; font-size: 20px; margin: 0; }
+    nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a {
+      color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ffd369; }
+    .container {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      width: 700px;
+      max-height: 80vh;
+      overflow-y: auto;
+      color: #fff;
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    .user-block {
+      margin-bottom: 25px;
+      padding: 15px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+    }
+    .user-info { margin-bottom: 15px; font-size: 16px; }
+    .answer {
+      margin-bottom: 12px;
+      padding: 12px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .answer strong { color: #ffd369; }
+    button {
+      display: block;
+      margin: 20px auto 0;
+      padding: 12px 20px;
+      background: #ffd369;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover { background: #ffb703; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h1>Survey Hub</h1>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="http://127.0.0.1:5500/chart.html">chart</a></li>
+      <li><a href="http://127.0.0.1:5500/summary.html">Summary</a></li>
+      <li><a href="survey.html">Survey</a></li>
+    </ul>
+  </nav>
+
+  <!-- Results Container -->
+  <div class="container">
+    <h2>📊 All Survey Responses</h2>
+    <div id="allResults"></div>
+    <button onclick="window.location.href='chart.html'">📝chart</button>
+  </div>
+
+  <script>
+    const allResultsDiv = document.getElementById("allResults");
+
+    const surveyData = JSON.parse(localStorage.getItem("allSurveyResponses")) || [];
+
+    const questions = [
+      "1. How often do you watch YouTube?",
+      "2. What device do you mainly use?",
+      "3. How long do you watch YouTube daily?",
+      "4. What type of content do you prefer?",
+      "5. Do you subscribe to YouTube Premium?",
+      "6. Do you skip ads?",
+      "7. Which feature do you use most?",
+      "8. Do you create/upload content?",
+      "9. How often do you comment?",
+      "10. Do you follow specific YouTubers?",
+      "11. Which platform do you use more?",
+      "12. Do you watch YouTube Shorts?",
+      "13. Do you watch in HD?",
+      "14. Do you watch live streams?",
+      "15. Do you prefer long videos or short ones?",
+      "16. Do you watch on smart TV?",
+      "17. Do you use YouTube for learning?",
+      "18. Do you trust information from YouTube?",
+      "19. Would you recommend YouTube to others?",
+      "20. ⭐ Overall rating"
+    ];
+
+    if (surveyData.length === 0) {
+      allResultsDiv.innerHTML = "<p>No survey responses yet.</p>";
+    } else {
+      allResultsDiv.innerHTML = surveyData.map(entry => {
+        return `
+          <div class="user-block">
+            <div class="user-info"><strong>👤 Name:</strong> ${entry.username}</div>
+            <div class="user-info"><strong>📧 Email:</strong> ${entry.email}</div>
+            ${entry.answers.map((ans, i) =>
+              `<div class="answer"><strong>${questions[i]}</strong><br> ${ans}</div>`
+            ).join("")}
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Online Survey</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: url('./surveyn.jpg') no-repeat center center/cover;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 80px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: -1;
+    }
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 30px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    nav h1 { color: #fff; font-size: 20px; margin: 0; }
+    nav ul { list-style: none; display: flex; margin: 0; padding: 0; }
+    nav ul li { margin-left: 25px; }
+    nav ul li a {
+      color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s;
+    }
+    nav ul li a:hover { color: #ffd369; }
+    .container {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      width: 520px;
+      max-height: 80vh;
+      overflow-y: auto;
+      color: #fff;
+    }
+    h2 { text-align: center; margin-bottom: 20px; }
+    .question { margin-bottom: 15px; }
+    label { font-weight: bold; display: block; margin-bottom: 6px; }
+    select, input[type="text"], input[type="email"], textarea, input[type="range"] {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      margin-top: 5px;
+    }
+    input[type="range"] { cursor: pointer; }
+    button {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      margin-top: 15px; background: #ffd369; color: #333;
+      font-weight: bold; cursor: pointer; transition: background 0.3s;
+    }
+    button:hover { background: #ffb703; }
+    .rating-value { text-align: center; margin-top: 5px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <h1>Survey Hub</h1>
+    <ul>
+      <li><a href="home.html">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="results.html">Results</a></li>
+    </ul>
+  </nav>
+
+  <!-- Survey Form -->
+  <div class="container">
+    <h2>📊 YouTube Survey</h2>
+    <form id="surveyForm">
+
+      <!-- User Info -->
+      <div class="question">
+        <label>👤 Your Name:</label>
+        <input type="text" id="username" required>
+      </div>
+      <div class="question">
+        <label>📧 Your Email:</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <!-- Questions 1–19 -->
+      <div class="question"><label>1. How often do you watch YouTube?</label>
+        <select required><option value="">--Select--</option><option>Daily</option><option>Weekly</option><option>Rarely</option></select></div>
+
+      <div class="question"><label>2. What device do you mainly use?</label>
+        <select required><option value="">--Select--</option><option>Mobile</option><option>Laptop</option><option>TV</option><option>Tablet</option></select></div>
+
+      <div class="question"><label>3. How long do you watch YouTube daily?</label>
+        <select required><option value="">--Select--</option><option>&lt;1 hour</option><option>1-2 hours</option><option>2-4 hours</option><option>4+ hours</option></select></div>
+
+      <div class="question"><label>4. What type of content do you prefer?</label>
+        <select required><option value="">--Select--</option><option>Music</option><option>Gaming</option><option>Vlogs</option><option>Education</option><option>News</option></select></div>
+
+      <div class="question"><label>5. Do you subscribe to YouTube Premium?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option></select></div>
+
+      <div class="question"><label>6. Do you skip ads?</label>
+        <select required><option value="">--Select--</option><option>Always</option><option>Sometimes</option><option>Never</option></select></div>
+
+      <div class="question"><label>7. Which feature do you use most?</label>
+        <select required><option value="">--Select--</option><option>Comments</option><option>Likes</option><option>Sharing</option><option>Subscriptions</option></select></div>
+
+      <div class="question"><label>8. Do you create/upload content?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option></select></div>
+
+      <div class="question"><label>9. How often do you comment?</label>
+        <select required><option value="">--Select--</option><option>Frequently</option><option>Sometimes</option><option>Rarely</option><option>Never</option></select></div>
+
+      <div class="question"><label>10. Do you follow specific YouTubers?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option></select></div>
+
+      <div class="question"><label>11. Which platform do you use more?</label>
+        <select required><option value="">--Select--</option><option>YouTube</option><option>Instagram</option><option>TikTok</option><option>Facebook</option></select></div>
+
+      <div class="question"><label>12. Do you watch YouTube Shorts?</label>
+        <select required><option value="">--Select--</option><option>Yes, often</option><option>Sometimes</option><option>Rarely</option><option>Never</option></select></div>
+
+      <div class="question"><label>13. Do you watch in HD?</label>
+        <select required><option value="">--Select--</option><option>Always</option><option>Sometimes</option><option>Never</option></select></div>
+
+      <div class="question"><label>14. Do you watch live streams?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option></select></div>
+
+      <div class="question"><label>15. Do you prefer long videos or short ones?</label>
+        <select required><option value="">--Select--</option><option>Long videos</option><option>Short videos</option><option>Both equally</option></select></div>
+
+      <div class="question"><label>16. Do you watch on smart TV?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option></select></div>
+
+      <div class="question"><label>17. Do you use YouTube for learning?</label>
+        <select required><option value="">--Select--</option><option>Yes, often</option><option>Sometimes</option><option>Rarely</option><option>Never</option></select></div>
+
+      <div class="question"><label>18. Do you trust information from YouTube?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option><option>Sometimes</option></select></div>
+
+      <div class="question"><label>19. Would you recommend YouTube to others?</label>
+        <select required><option value="">--Select--</option><option>Yes</option><option>No</option></select></div>
+
+      <!-- Question 20: Rating -->
+      <div class="question">
+        <label>20. ⭐ Overall, how would you rate your YouTube experience? (1-10)</label>
+        <input type="range" id="rating" min="1" max="10" value="5">
+        <div class="rating-value" id="ratingValue">5</div>
+      </div>
+
+      <button type="submit">Submit Survey</button>
+    </form>
+  </div>
+
+  <script>
+    const ratingInput = document.getElementById("rating");
+    const ratingValue = document.getElementById("ratingValue");
+    ratingInput.addEventListener("input", () => {
+      ratingValue.textContent = ratingInput.value;
+    });
+
+    document.getElementById("surveyForm").addEventListener("submit", e => {
+      e.preventDefault();
+
+      const username = document.getElementById("username").value;
+      const email = document.getElementById("email").value;
+
+      const answers = [];
+      document.querySelectorAll("#surveyForm select").forEach(el => answers.push(el.value));
+      answers.push("Rating: " + ratingInput.value + "/10");
+
+      // Store all responses in an array
+      const allResponses = JSON.parse(localStorage.getItem("allSurveyResponses")) || [];
+      allResponses.push({ username, email, answers });
+
+      localStorage.setItem("allSurveyResponses", JSON.stringify(allResponses));
+
+      alert("✅ Survey Submitted Successfully!");
+      window.location.href = "results.html";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📊 Professional Survey Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, sans-serif;
+      background: url("./result.jpg") no-repeat center center fixed;
+      background-size: cover;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    nav {
+      background: rgba(30, 41, 59, 0.9);
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(5px);
+    }
+    nav h1 { margin: 0; font-size: 22px; }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0; padding: 0;
+    }
+    nav ul li a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    nav ul li a:hover { color: #fff; }
+    .container {
+      flex: 1;
+      padding: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 26px;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+    }
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 25px;
+    }
+    .chart-box {
+      background: rgba(255, 255, 255, 0.92);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease-in-out;
+    }
+    .chart-box:hover { transform: translateY(-5px); }
+    .chart-box h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+      color: #111827;
+    }
+    canvas { max-height: 280px; }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <h1>Survey Dashboard</h1>
+    <ul>
+      <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+      <li><a href="ttp://127.0.0.1:5500/results.html">Results</a></li>
+      <li><a href="analysis.html">Analysis</a></li>
+      <li><a href="overall.html">Overall Data</a></li>
+      <li><a href="http://127.0.0.1:5500/survey.html">Survey</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h2>📊 Overall Survey Data</h2>
+    <div class="charts-grid" id="charts"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const surveyData = JSON.parse(localStorage.getItem("allSurveyResponses")) || [];
+
+    const questions = [
+      "How often do you watch YouTube?",
+      "Do you use YouTube for learning?",
+      "Do you subscribe to channels?",
+      "What type of content do you prefer?",
+      "Do you watch YouTube Shorts?",
+      "Do you like YouTube recommendations?",
+      "Do you watch YouTube on TV?",
+      "Do you use YouTube Music?",
+      "Do you comment on videos?",
+      "Do you like videos you watch?",
+      "Do you share YouTube videos?",
+      "Do you create YouTube content?",
+      "Do you use YouTube for news?",
+      "Do you watch live streams?",
+      "Do you follow trending videos?",
+      "Do you enable notifications?",
+      "Do you use YouTube Premium?",
+      "Do you skip ads?",
+      "Do you watch videos offline?",
+      "Rate YouTube overall (1–5)"
+    ];
+
+    function countAnswers(arr) {
+      const counts = {};
+      arr.forEach(a => { counts[a] = (counts[a] || 0) + 1; });
+      return counts;
+    }
+
+    function renderBarChart(ctx, label, counts) {
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: Object.keys(counts),
+          datasets: [{
+            label: "Responses",
+            data: Object.values(counts),
+            backgroundColor: "#3b82f6",
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { display: false },
+            tooltip: { mode: "index", intersect: false }
+          },
+          scales: {
+            x: { ticks: { color: "#333" } },
+            y: { ticks: { color: "#333" }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    const chartsContainer = document.getElementById("charts");
+
+    if (surveyData.length > 0) {
+      questions.forEach((q, index) => {
+        const answers = surveyData.map(s => s.answers[index]).filter(a => a);
+        if (answers.length > 0) {
+          const box = document.createElement("div");
+          box.className = "chart-box";
+          box.innerHTML = `<h3>Q${index+1}. ${q}</h3><canvas id="chart${index}"></canvas>`;
+          chartsContainer.appendChild(box);
+
+          renderBarChart(document.getElementById(`chart${index}`), q, countAnswers(answers));
+        }
+      });
+    } else {
+      chartsContainer.innerHTML = "<p style='text-align:center;color:#fff;text-shadow:1px 1px 3px rgba(0,0,0,0.7)'>No survey data available.</p>";
+    }
+  </script>
+</body>
+</html>

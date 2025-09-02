@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Survey Form</title>
+  <style >
+    body {
+      background-color: rgb(248, 29, 29);
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(120deg, #89f7fe, #66a6ff);
+      color: #b91c1c;
+      
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: rgb(248, 29, 29);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0c82e3;
+      padding: 15px 40px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .navbar h1 {
+        
+      margin: 0;
+      color: #0077b6;
+      font-size: 24px;
+    }
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 25px;
+    }
+    .navbar ul li {
+      display: inline;
+    }
+    .navbar ul li a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    .navbar ul li a:hover {
+      color: #d80a0a;
+    }
+
+    /* Hero Section */
+    .hero {
+      background-color: rgb(248, 29, 29);
+      text-align: center;
+      padding: 100px 20px;
+      background: url('./survey_design-scaled-1.png') no-repeat center center/cover;
+      color: rgb(255, 255, 255);
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero h2 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.5);
+    }
+    .hero button {
+      background-color: rgb(248, 29, 29);
+      background: #0c82e3;
+      border: none;
+      padding: 15px 35px;
+      font-size: 18px;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .hero button:hover {
+      background: #0c82e3;
+    }
+
+    /* Footer */
+    footer {
+      background-color: rgb(248, 29, 29);
+      background: #0c82e3;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 -2px 6px rgba(0,0,0,0.1);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>YouTube Survey Portal</h1>
+    <ul>
+      <li><a href="http://127.0.0.1:5500/home.html">Home</a></li>
+      <li><a href="http://127.0.0.1:5500/login.html">Login</a></li>
+      <li><a href="http://127.0.0.1:5500/signup.html">Signup</a></li>
+      <li><a href="http://127.0.0.1:5500/registration.html">Register</a></li>
+      <li><a href="http://127.0.0.1:5500/survey.html">Survey</a></li>
+      <li><a href="http://127.0.0.1:5500/results.html">Results</a></li>
+    </ul>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>Welcome to Online Survey Form</h2>
+    <p>Participate in engaging surveys and see instant results!</p>
+    <button onclick="window.location.href='signup.html'">Get Started</button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Youtube Survey Portal | Designed by Janish</p>
+  </footer>
+</body>
+</html>
